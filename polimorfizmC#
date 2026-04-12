@@ -1,0 +1,56 @@
+using System;
+using System.Collections.Generic;
+
+class Pojazd
+{
+    public string Marka { get; set; }
+    public int Predkosc { get; set; }
+
+    public void Jedz()
+    {
+        Console.WriteLine("Pojazd jedzie...");
+    }
+
+    public virtual void WyswietlInformacje()
+    {
+        Console.WriteLine($"Marka: {Marka}, Predkosc: {Predkosc}");
+    }
+}
+
+class Rower : Pojazd
+{
+    public string Typ { get; set; }
+
+    public override void WyswietlInformacje()
+    {
+        base.WyswietlInformacje();
+        Console.WriteLine($"Typ roweru: {Typ}");
+    }
+}
+
+class Samochod : Pojazd
+{
+    public string Typ { get; set; }
+
+    public override void WyswietlInformacje()
+    {
+        base.WyswietlInformacje();
+        Console.WriteLine($"Typ samochodu: {Typ}");
+    }
+}
+
+public class HelloWorld
+{
+    public static void Main(string[] args)
+    {
+        List<Pojazd> pojazdy = new List<Pojazd>();
+
+        pojazdy.Add(new Rower { Marka = "Kross", Predkosc = 20, Typ = "MTB" });
+        pojazdy.Add(new Samochod { Marka = "BMW", Predkosc = 200, Typ = "SUV" });
+
+        foreach (var p in pojazdy)
+        {
+            p.WyswietlInformacje();
+        }
+    }
+}
