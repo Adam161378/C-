@@ -1,0 +1,60 @@
+using System;
+
+class Program 
+{
+    delegate int Transformacja(int a);
+
+    static int podwoj(int a) => a * 2;
+    static int neguj(int a) => a * (-1);
+
+    static void Main()
+    {
+        Transformacja pr = podwoj;
+        Transformacja pro = neguj;
+
+        Console.WriteLine(pr(5));   
+        Console.WriteLine(pro(5));  
+    }
+}
+*---------------------------------------------------------------------------------------------------------------------------
+using System;
+
+class Program
+{
+    delegate double Operacja(double a, double b);
+
+    static double Dodaj(double a, double b) => a + b;
+    static double Odejmij(double a, double b) => a - b;
+    static double Mnoz(double a, double b) => a * b;
+    static double Dziel(double a, double b) => a / b;
+
+    static void Main()
+    {
+        Console.Write("Podaj pierwszą liczbę: ");
+        double a = double.Parse(Console.ReadLine());
+
+        Console.Write("Podaj drugą liczbę: ");
+        double b = double.Parse(Console.ReadLine());
+
+        Console.WriteLine("Wybierz operację: [1] Dodaj, [2] Odejmij, [3] Mnoż, [4] Dziel");
+
+        string wybor = Console.ReadLine();
+
+        Operacja op = wybor switch
+        {
+            "1" => Dodaj,
+            "2" => Odejmij,
+            "3" => Mnoz,
+            "4" => Dziel,
+            _ => null
+        };
+
+        if (op == null)
+        {
+            Console.WriteLine("Niepoprawny wybór.");
+            return;
+        }
+
+        Console.WriteLine($"Wynik: {op(a, b)}");
+    }
+}
